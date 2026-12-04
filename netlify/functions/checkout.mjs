@@ -1,9 +1,11 @@
 // POST /api/checkout : crée une session de paiement Stripe Checkout pour la lecture complète.
 // Variables d'environnement (à définir dans Netlify, jamais dans le code) :
 //   STRIPE_SECRET_KEY  clé secrète Stripe (sk_test_… pour les essais, sk_live_… en production)
-//   PRICE_CENTS        prix en centimes, 199 par défaut
 //   DEMO_MODE          "1" pour simuler le paiement sans Stripe (jamais en production)
 import { decodeAnswers } from '../../js/codec.js';
+
+// Prix de la lecture en centimes. Il doit correspondre au prix affiché dans index.html et cgv.html.
+const PRICE_CENTS = 299;
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
@@ -32,7 +34,7 @@ export default async (req) => {
     locale: 'fr',
     'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': 'eur',
-    'line_items[0][price_data][unit_amount]': String(Number(process.env.PRICE_CENTS) || 199),
+    'line_items[0][price_data][unit_amount]': String(PRICE_CENTS),
     'line_items[0][price_data][product_data][name]': 'Lecture complète des deux mains',
     'line_items[0][price_data][product_data][description]': 'Contenu numérique de divertissement, disponible immédiatement',
     success_url: `${site}/?session_id={CHECKOUT_SESSION_ID}#lecture`,

@@ -1,6 +1,6 @@
 # Lecture des deux mains
 
-Site web mobile (installable sur téléphone) qui analyse les deux paumes et vend une lecture complète à 1,99 €.
+Site web mobile (installable sur téléphone) qui analyse les deux paumes et vend une lecture complète à 2,99 €.
 
 - **Analyse 100 % sur le téléphone.** MediaPipe repère 21 points de la main (modèle embarqué, hors ligne). Un algorithme d'analyse d'image classique (`js/lines.js`, sans IA) détecte ensuite les lignes : il redresse la paume, renforce les plis, puis trace chaque ligne par programmation dynamique dans sa zone. Les photos ne quittent jamais l'appareil.
 - **Vérification par le client.** Les lignes détectées sont tracées sur la photo. Chaque observation peut être corrigée d'une touche.
@@ -14,9 +14,14 @@ Site web mobile (installable sur téléphone) qui analyse les deux paumes et ven
 4. Testez avec la carte de test Stripe `4242 4242 4242 4242`, n'importe quelle date future et n'importe quel CVC.
 5. Pour vendre pour de vrai : activez votre compte Stripe (identité, statut, IBAN), remplacez la clé par la clé `sk_live_…`, puis complétez les zones surlignées des pages légales.
 
-Variables facultatives :
-- `PRICE_CENTS` : le prix en centimes (199 par défaut).
+Variable facultative :
 - `DEMO_MODE=1` : simule le paiement. À utiliser **uniquement en local**, jamais sur le site en ligne, sinon la lecture devient gratuite.
+
+## Moyens de paiement
+
+Stripe Checkout affiche automatiquement les moyens de paiement activés dans votre tableau de bord Stripe (Paramètres → Moyens de paiement). Activez-y **PayPal**, **Apple Pay** et **Google Pay** : le code n'a pas à changer.
+
+Pour changer le prix, modifiez `PRICE_CENTS` dans `netlify/functions/checkout.mjs`, ainsi que le prix affiché dans `index.html` et `cgv.html`.
 
 ## Avant de vendre : à compléter
 
