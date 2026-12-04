@@ -1,0 +1,138 @@
+/* VOICE   calme et chaleureux : un atelier de lecture, pas une fête foraine
+   IDEA    la planche de chirologie gravée (main + lignes colorées) réimprimée au henné
+   PICTURE la main elle-même : votre photo avec repères tracés, sinon la carte illustrée
+   COLOUR  peau rosée #f4dccb, encre henné #2b120c, accent henné #b4380f ; lignes rouge, bleu, vert, ocre
+   TYPE    Young Serif pour les titres, Figtree pour le texte
+   LAYOUT  bande titre ; main (collante) à gauche, questions à droite ; bande lecture henné ; bande science */
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7e4d6,#1b110d);
+  --panel:light-dark(#fff8f2,#271915);
+  --ink:light-dark(#2b120c,#f5e6db);
+  --ink2:light-dark(#6e4a3c,#c9ab9b);
+  --line:light-dark(#e3c2ae,#45302a);
+  --accent:light-dark(#b4380f,#f08a5d);
+  --henna:light-dark(#4a1d10,#3a170d);
+  --skin1:light-dark(#f6d2bb,#d9a98c);
+  --skin2:light-dark(#e7b195,#b9836a);
+  --edge:light-dark(#b9785c,#7b4c39);
+  --shadow:light-dark(#e2bba5,#120a08);
+  --l-heart:light-dark(#c81d3a,#ff6b81);
+  --l-head:light-dark(#1b5fb5,#6ea8ff);
+  --l-life:light-dark(#22803f,#5fd17f);
+  --l-fate:light-dark(#8a5a00,#e3b04b);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:21px;margin-bottom:10px}
+h4{font-size:16px;margin:16px 0 4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+.top{padding-bottom:0;background:var(--bg)}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.sub{max-width:62ch;color:var(--ink2);margin:12px 0 0}
+.dom{border:1px solid var(--line);border-radius:12px;padding:8px 14px 12px;display:flex;gap:16px;background:var(--panel)}
+.dom legend{font-size:14px;color:var(--ink2);padding:0 4px}
+.dom label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.dom input{accent-color:var(--accent);width:18px;height:18px}
+.tabs{display:flex;gap:6px;margin-top:28px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1 1 0;max-width:300px;border:0;background:transparent;padding:12px 14px;font-weight:700;font-size:17px;text-align:left;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;min-height:48px}
+.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+.role{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.pct{font-weight:400;font-size:13px;color:var(--ink2);margin-left:6px}
+.role:empty,.pct:empty{display:none}
+
+.work{padding-top:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stage-col{position:sticky;top:16px}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:78vh;margin-inline:auto}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage svg{padding:4% 2% 9%}
+.labels text{paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+.stage-note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 14px;font-size:14px;color:var(--ink2);background:color-mix(in srgb,var(--panel) 88%,transparent)}
+.stage-note:empty{display:none}
+.photo-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{min-height:40px;padding:0 14px;font-size:14px}
+.btn.light{border-color:#f5e6db;color:#f5e6db}
+.toggle{display:flex;gap:6px;align-items:center;margin-left:auto;cursor:pointer;min-height:44px}
+.toggle input{accent-color:var(--accent);width:18px;height:18px}
+.status{min-height:1.5em;margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.status.err{color:var(--l-heart)}
+.tips{margin-top:6px;font-size:15px;color:var(--ink2)}
+.tips summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
+.tips ul{margin:4px 0 0;padding-left:20px}
+
+.quiz-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.quiz-tools{display:flex;gap:8px;flex-wrap:wrap}
+.sample{background:var(--panel);border:1px dashed var(--accent);border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:15px}
+.link{border:0;background:none;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0}
+.sec{margin-top:26px}
+.sec>h3{display:flex;align-items:baseline;gap:10px}
+.sec-hint{margin:-4px 0 8px;font-size:14px;color:var(--ink2)}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q-label{font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.q-help{font-size:14px;color:var(--ink2);margin:2px 0 8px}
+.meas{font-size:13px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;text-align:left;line-height:1.25}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:2px}
+
+.reading{background:var(--henna);color:#f5e6db}
+.reading .wrap{display:block}
+.read-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:24px}
+.read-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.reading h3 small{font-family:Figtree,sans-serif;font-size:14px;color:#e2c3b0}
+.reading p,.reading li{max-width:68ch}
+.lead{font-size:18px}
+.diff{padding-left:20px;margin:0}
+.diff li{margin-bottom:10px}
+.detail-title{margin-top:40px}
+.hands{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.hand-col{background:color-mix(in srgb,#000 22%,transparent);border-radius:16px;padding:18px 20px}
+.hand-col ul{padding-left:18px;margin:0}
+.hand-col li{margin-bottom:6px}
+.el{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.el small{font-weight:400;color:#e2c3b0}
+.sym{width:18px;height:18px;border-radius:4px;display:inline-block}
+.sym-terre{background:#8f6a3a}.sym-air{background:#9cc3e6}.sym-feu{background:#f0643c}.sym-eau{background:#3c8dbf}
+.meta{font-size:13px;color:#e2c3b0;margin-top:12px}
+.empty{color:#e2c3b0;font-style:italic}
+
+.science{background:var(--bg)}
+.sci-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.science p,.science li{color:var(--ink);max-width:68ch}
+.science ul{padding-left:20px}
+.science li{margin-bottom:10px}
+.fine{font-size:14px;color:var(--ink2)!important}
+
+@media(max-width:860px){
+  .grid,.read-grid,.sci-grid{grid-template-columns:minmax(0,1fr)}
+  .stage-col{position:static}
+  .stage{max-height:none;max-width:520px}
+}
+@media(max-width:600px){
+  .hands{grid-template-columns:minmax(0,1fr)}
+  .tabs button{font-size:16px;padding:10px 8px}
+  .toggle{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .chip{transition:background .15s,border-color .15s}
+  #hand path[stroke]{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s ease-out forwards}
+  #hand path[stroke-dasharray="2 9"]{animation:none;stroke-dashoffset:0;stroke-dasharray:2 9}
+}
+@keyframes draw{to{stroke-dashoffset:0}}

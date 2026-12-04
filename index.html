@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture des deux mains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1>Lecture des deux mains</h1>
+      <p class="sub">Photographiez chaque paume : l’application mesure la forme de votre main, vous guide pour repérer les lignes, puis compare votre main de naissance et votre main active selon la chirologie classique.</p>
+    </div>
+    <fieldset class="dom" id="dom">
+      <legend>Vous écrivez de la main</legend>
+      <label><input type="radio" name="dominant" value="droite" id="dom-r"> droite</label>
+      <label><input type="radio" name="dominant" value="gauche" id="dom-l"> gauche</label>
+    </fieldset>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Main étudiée">
+    <button role="tab" id="tab-left" data-side="left">Main gauche<span class="pct" data-pct="left"></span><span class="role" data-role="left"></span></button>
+    <button role="tab" id="tab-right" data-side="right">Main droite<span class="pct" data-pct="right"></span><span class="role" data-role="right"></span></button>
+  </nav>
+</header>
+
+<main class="band work">
+  <div class="wrap grid">
+    <section class="stage-col">
+      <div class="stage" id="stage">
+        <canvas id="canvas" hidden></canvas>
+        <svg id="chart" viewBox="0 0 400 520" role="img" aria-label="Carte des lignes de la main">
+          <defs>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--skin1)"/><stop offset="1" stop-color="var(--skin2)"/></linearGradient>
+          </defs>
+          <g id="hand">
+            <ellipse cx="205" cy="500" rx="140" ry="12" fill="var(--shadow)"/>
+            <g fill="url(#skin)" stroke="var(--edge)" stroke-width="2">
+              <rect x="268" y="262" width="56" height="170" rx="28" transform="rotate(36 296 432)"/>
+              <path d="M94 236 C88 330 96 420 128 466 C160 500 252 500 286 468 C312 440 318 380 304 330 L298 240 Z"/>
+              <rect x="92" y="150" width="44" height="130" rx="22"/>
+              <rect x="141" y="84" width="47" height="180" rx="23.5"/>
+              <rect x="193" y="54" width="48" height="210" rx="24"/>
+              <rect x="246" y="86" width="47" height="180" rx="23.5"/>
+              <path d="M95 246 C88 330 96 420 128 466 C160 500 252 500 286 468 C312 440 318 380 304 330 L299 246 Z" stroke="none"/>
+            </g>
+            <g fill="none" stroke-linecap="round" stroke-width="5">
+              <path d="M96 262 C150 268 200 246 262 236" stroke="var(--l-heart)"/>
+              <path d="M296 292 C240 300 170 318 116 350" stroke="var(--l-head)"/>
+              <path d="M298 296 C250 320 232 380 248 470" stroke="var(--l-life)"/>
+              <path d="M192 470 C196 410 200 340 206 266" stroke="var(--l-fate)" stroke-dasharray="2 9"/>
+            </g>
+            <g class="mount" fill="var(--edge)" opacity=".5">
+              <circle cx="268" cy="410" r="4"/><circle cx="128" cy="420" r="4"/><circle cx="268" cy="276" r="4"/>
+            </g>
+          </g>
+          <g class="labels" font-size="15" font-weight="700">
+            <text x="20" y="248" fill="var(--l-heart)">cœur</text>
+            <text x="20" y="352" fill="var(--l-head)">tête</text>
+            <text x="318" y="500" fill="var(--l-life)">vie</text>
+            <text x="120" y="508" fill="var(--l-fate)">destin</text>
+            <text x="300" y="460" fill="var(--ink2)" font-weight="400">Vénus</text>
+            <text x="20" y="440" fill="var(--ink2)" font-weight="400">Lune</text>
+            <text x="300" y="72" fill="var(--ink2)" font-weight="400">Jupiter</text>
+          </g>
+        </svg>
+        <p class="stage-note" id="stageNote">Carte de référence. Ajoutez une photo pour voir vos propres repères.</p>
+      </div>
+      <div class="photo-actions">
+        <label class="btn primary" for="camera">Prendre une photo</label>
+        <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+        <label class="btn" for="upload">Choisir une image</label>
+        <input type="file" id="upload" accept="image/*" hidden>
+        <label class="toggle"><input type="checkbox" id="guides" checked> Repères</label>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <details class="tips">
+        <summary>Réussir la photo</summary>
+        <ul>
+          <li>Lumière rasante (une lampe sur le côté) : les lignes ressortent en relief.</li>
+          <li>Paume bien à plat, doigts serrés et tendus, poignet visible.</li>
+          <li>Téléphone parallèle à la main, à 25–35 cm, sans zoom.</li>
+          <li>La photo reste sur votre appareil : rien n’est envoyé sur internet.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="quiz-col" aria-labelledby="quizTitle">
+      <div class="quiz-head">
+        <h2 id="quizTitle">Observations</h2>
+        <div class="quiz-tools">
+          <button class="btn small" id="copyOther">Recopier l’autre main</button>
+          <button class="btn small" id="clearHand">Effacer</button>
+        </div>
+      </div>
+      <p class="sample" id="sampleNote" hidden>Réponses d’exemple affichées. <button class="link" id="clearAll">Tout effacer et commencer</button></p>
+      <div id="quiz"></div>
+    </section>
+  </div>
+</main>
+
+<section class="band reading" aria-labelledby="readTitle">
+  <div class="wrap">
+    <div class="read-head">
+      <h2 id="readTitle">Votre lecture</h2>
+      <button class="btn light" id="copyReading">Copier le texte</button>
+    </div>
+    <div class="read-grid">
+      <div>
+        <h3>Portrait <small id="activeLbl"></small></h3>
+        <div id="portrait"></div>
+      </div>
+      <div>
+        <h3>De la main passive à la main active</h3>
+        <div id="compare"></div>
+      </div>
+    </div>
+    <h3 class="detail-title">Détail main par main</h3>
+    <div class="hands" id="detail"></div>
+  </div>
+</section>
+
+<section class="band science" aria-labelledby="sciTitle">
+  <div class="wrap sci-grid">
+    <div>
+      <h2 id="sciTitle">Ce que dit la science</h2>
+      <p>La chiromancie est une tradition symbolique. Aucune étude contrôlée n’a montré que les lignes de la main prédisent le caractère ou l’avenir. Si une lecture semble juste, c’est souvent l’effet Barnum (Forer, 1949) : des descriptions assez générales pour convenir à presque tout le monde.</p>
+      <p>Cette application s’appuie donc sur les écoles les plus structurées de la tradition (Cheiro 1894, Benham 1900, Wolff 1942, Gettings 1965) pour l’interprétation, et sur des mesures réelles pour la morphologie. À lire comme un miroir pour réfléchir sur soi, pas comme un verdict.</p>
+    </div>
+    <div>
+      <h3>Les pistes réellement étudiées</h3>
+      <ul>
+        <li><strong>Rapport 2D:4D</strong> (index/annulaire). Associé à l’exposition prénatale aux hormones (Manning, 1998). Les corrélations avec la personnalité sont faibles et inconstantes : utiles en recherche sur des groupes, pas pour décrire une personne.</li>
+        <li><strong>Dermatoglyphes</strong>. Empreintes et plis se forment entre la 10<sup>e</sup> et la 17<sup>e</sup> semaine de grossesse. Certains motifs, comme le pli palmaire unique, sont plus fréquents dans quelques syndromes génétiques, mais la plupart des personnes qui les portent sont en parfaite santé.</li>
+      </ul>
+      <div id="science"></div>
+      <p class="fine">Aucune information médicale n’est déduite ici. Pour toute question de santé, consultez un professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
