@@ -1,0 +1,16 @@
+{
+  "name": "Lecture des deux mains",
+  "short_name": "Deux mains",
+  "description": "Analyse de vos deux paumes et lecture selon la chirologie classique (divertissement).",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7e4d6",
+  "theme_color": "#4a1d10",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
